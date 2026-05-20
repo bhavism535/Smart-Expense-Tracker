@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="dashboard.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Expensify</h2>
+
+        <ul>
+
+            <li onclick="showSection('dashboard')">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+            </li>
+
+            <li onclick="showSection('expenses')">
+            <i class="fa-solid fa-wallet"></i>
+            All Expenses
+            </li>
+
+            <li onclick="showSection('bills')">
+            <i class="fa-solid fa-file-invoice"></i>
+            Bills
+            </li>
+
+            <li onclick="showSection('analytics')">
+            <i class="fa-solid fa-chart-pie"></i>
+            Analytics
+            </li>
+
+            <li onclick="clearAllData()">
+            <i class="fa-solid fa-trash"></i>
+            Reset Data
+            </li>
+
+            <li onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div>
+                <h1 id="welcome"></h1>
+                <p>Manage your finances smartly</p>
+            </div>
+
+            <div class="top-icons">
+
+                <i class="fa-solid fa-bell"></i>
+
+                <img src="images/avatar.png">
+
+            </div>
+
+        </div>
+
+        <!-- CARDS -->
+
+        <div class="cards" id="dashboardSection">
+
+            <div class="card">
+
+                <h3>Monthly Budget</h3>
+
+                <input type="number"
+                id="budgetInput"
+                placeholder="Enter Budget">
+
+                <button onclick="setBudget()">
+                Save
+                </button>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Total Spending</h3>
+
+                <h2 id="totalSpending">₹0</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Status</h3>
+
+                <h2 id="status"></h2>
+
+            </div>
+
+        </div>
+
+        <!-- ADD EXPENSE -->
+
+        <h1 id="expenseHeading">
+        All Expenses
+        </h1>
+
+        <div class="expense-form" id="expenseSection">
+
+            <h2>Add Expense</h2>
+
+            <input type="text"
+            id="title"
+            placeholder="Expense Title">
+
+            <input type="number"
+            id="amount"
+            placeholder="Amount">
+
+            <select id="category">
+
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Entertainment</option>
+                <option>Healthcare</option>
+                <option>Education</option>
+                <option>Others</option>
+
+            </select>
+
+            <select id="paymentMode">
+
+                <option>UPI</option>
+                <option>Cash</option>
+                <option>Card</option>
+                <option>Wallet</option>
+
+            </select>
+
+            <label>
+            Select Expense Date
+            </label>
+
+            <input type="date"
+            id="expenseDate">
+
+            <label>
+
+            Recurring Expense
+
+            <input type="checkbox"
+            id="recurring">
+
+            </label>
+
+            <button onclick="addExpense()">
+            Add Expense
+            </button>
+
+        </div>
+
+        <!-- ANALYTICS -->
+
+        <h1 id="analyticsHeading">
+        Analytics
+        </h1>
+
+        <div class="charts" id="analyticsSection">
+
+            <div class="chart-box">
+                <canvas id="barChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <canvas id="pieChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <h1 id="billsHeading">
+        Bills & Transactions
+        </h1>
+
+        <div class="table-section">
+
+            <div class="table-top">
+
+                <h2>Recent Expenses</h2>
+
+                <div class="filters">
+
+                    <input type="month"
+                    id="monthFilter"
+                    onchange="updateUI()">
+
+                    <input type="text"
+                    id="searchInput"
+                    placeholder="Search expenses..."
+                    onkeyup="updateUI()">
+
+                </div>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Title</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Payment</th>
+                        <th>Recurring</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="expenseTable"></tbody>
+
+            </table>
+
+        </div>
+
+        <!-- RECURRING BILLS -->
+
+        <div class="recurring-section" id="billsSection">
+
+            <h2>Recurring Bills</h2>
+
+            <div id="recurringBills"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#f5f6fa;
+}
+
+.container{
+    display:flex;
+}
+
+.sidebar{
+
+    width:250px;
+
+    height:100vh;
+
+    background:white;
+
+    padding:30px;
+
+    border-right:1px solid #ddd;
+
+    position:fixed;
+}
+
+.sidebar h2{
+
+    color:#5b5bf7;
+
+    margin-bottom:40px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+
+    padding:15px;
+
+    margin:10px 0;
+
+    cursor:pointer;
+
+    border-radius:12px;
+
+    transition:0.3s;
+}
+
+.sidebar li:hover{
+
+    background:#eef1ff;
+
+    color:#5b5bf7;
+
+    transform:translateX(5px);
+}
+
+.main-content{
+
+    margin-left:270px;
+
+    flex:1;
+
+    padding:30px;
+}
+
+.topbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.top-icons{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+}
+
+.top-icons img{
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:50%;
+}
+
+.cards{
+
+    display:flex;
+
+    gap:20px;
+
+    margin-top:30px;
+}
+
+.card{
+
+    flex:1;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card input{
+
+    width:100%;
+
+    padding:10px;
+
+    margin-top:10px;
+}
+
+.card button{
+
+    margin-top:10px;
+
+    padding:10px;
+
+    border:none;
+
+    background:#5b5bf7;
+
+    color:white;
+
+    border-radius:10px;
+}
+
+.expense-form{
+
+    background:white;
+
+    margin-top:30px;
+
+    padding:20px;
+
+    border-radius:20px;
+}
+
+.expense-form input,
+.expense-form select{
+
+    width:100%;
+
+    padding:12px;
+
+    margin:10px 0;
+}
+
+.expense-form button{
+
+    padding:12px 20px;
+
+    background:#5b5bf7;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+}
+
+.charts{
+
+    display:flex;
+
+    gap:20px;
+
+    margin-top:30px;
+}
+
+.chart-box{
+
+    flex:1;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:20px;
+}
+
+.table-section{
+
+    background:white;
+
+    margin-top:30px;
+
+    padding:20px;
+
+    border-radius:20px;
+}
+
+.table-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.filters{
+
+    display:flex;
+
+    gap:10px;
+}
+
+.filters input{
+
+    padding:10px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+}
+
+table{
+
+    width:100%;
+
+    margin-top:20px;
+
+    border-collapse:collapse;
+}
+
+table th,
+table td{
+
+    padding:15px;
+
+    border-bottom:1px solid #ddd;
+}
+
+.recurring-section{
+
+    background:white;
+
+    margin-top:30px;
+
+    padding:20px;
+
+    border-radius:20px;
+}
+
+.bill-card{
+
+    padding:15px;
+
+    border-bottom:1px solid #ddd;
+}
+
+.bill-card button{
+
+    margin-top:10px;
+
+    padding:10px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#5b5bf7;
+
+    color:white;
+}
+
+.delete-btn{
+
+    background:red;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 12px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+}
+
+.paid{
+
+    color:green;
+
+    font-weight:bold;
+}
+
+.pending{
+
+    color:red;
+
+    font-weight:bold;
+}
+
+
+
